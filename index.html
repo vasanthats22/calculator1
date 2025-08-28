@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #eaeaea;
+    }
+    .calc-container {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        width: 300px;
+    }
+    #result {
+        width: 100%;
+        height: 50px;
+        font-size: 22px;
+        text-align: right;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+    }
+    .btn-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+    .btn-grid button {
+        padding: 18px;
+        font-size: 18px;
+        background: #f0f0f0;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .btn-grid button:hover {
+        background: #ddd;
+    }
+    .equal-btn {
+        background: #28a745;
+        color: white;
+        /* color: rgba(0, 0, 0, 0.016); */
+    }
+    .equal-btn:hover {
+        background: #218838;
+    }
+    .clear-btn {
+        background: #dc3545;
+        color: white;
+    }
+    .clear-btn:hover {
+        background: #c82333;
+    }
+</style>
+</head>
+<body>
+    <div class="calc-container">
+        <input type="text" id="result" disabled>
+        <div class="btn-grid">
+            <button onclick="clearResult()" class="clear-btn">C</button>
+            <button onclick="deleteChar()">DEL</button>
+            <button onclick="insert('/')">/</button>
+            <button onclick="insert('*')">*</button>
+
+            <button onclick="insert('7')">7</button>
+            <button onclick="insert('8')">8</button>
+            <button onclick="insert('9')">9</button>
+            <button onclick="insert('-')">−</button>
+
+            <button onclick="insert('4')">4</button>
+            <button onclick="insert('5')">5</button>
+            <button onclick="insert('6')">6</button>
+            <button onclick="insert('+')">+</button>
+
+            <button onclick="insert('1')">1</button>
+            <button onclick="insert('2')">2</button>
+            <button onclick="insert('3')">3</button>
+            <button onclick="insert('.')">.</button>
+
+            <button onclick="insert('0')">0</button>
+            <button onclick="insert('00')">00</button>
+            <!-- <button onclick="insert('%')">%</button> -->
+            <button onclick="calculate()" class="equal-btn" style="grid-column: span 2;">=</button>
+        </div>
+    </div>
+
+<script>
+    const resultField = document.getElementById("result");
+
+    function insert(value) {
+        resultField.value += value;
+    }
+
+    function clearResult() {
+        resultField.value = '';
+    }
+
+    function deleteChar() {
+        resultField.value = resultField.value.slice(0, -1);
+    }
+
+    function calculate() {
+        try {
+            resultField.value = eval(resultField.value);
+        } catch (err) {
+            resultField.value = 'Error';
+        }
+    }
+</script>
+</body>
+</html>
